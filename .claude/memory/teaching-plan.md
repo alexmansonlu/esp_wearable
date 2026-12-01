@@ -51,4 +51,14 @@ S1 目标定义 → S2 硬件与数据管线（含校准与数据集管线）→
 - S2–S5 决策清单已从 L0 移出到 lessons/S2-S5_决策清单.md（2026-09-03）：每项标 🔒教师定 / 🤝先与 Nick 对齐 / 🗣️与学生讨论 / 📣告知学生；不发学生。需与 Nick 先对齐的：校准段设计、受试者数据管理、ground truth 方案、sham 设计、受试者与同意书、SOP、严谨定义、生理 HUD 观察者效应——建议 L3（9/19）前对一次，E1 前再对一次
 - 上手分两步（2026-09-03 定）：L0→L1 作业纯 AI 学习（硬件笔记 + 游戏提案，发文件，不用 git）；L1 线下开箱 vibe coding（clone 仓库、只靠 md 文档 + AI 自学仓库、跑 serial_logger、第一次 commit），L1 作业为第一个小测试脚本，L2 开头首次代码答辩。L0 的附录 A/B 已删除，D1–D5 结论记会议纪要
 - L1 结构（2026-09-10 改版，用户定）：0:00–0:20 游戏提案**完整定案** G1–G5 + Demo A–E 开发时程现场填表（L2 9/17、L3 9/19，之后每周两堂）→ 休息 10 → 0:30 vibe coding 自行探索 10 分钟 → 硬件走读 40 分钟，她开着 WIRING.md 当参照自己接线（固件教师预烧，PlatformIO 改作业）→ 10 分钟：sensor_check 自检 → 讲 calibrate 做什么 → live_dashboard → record.py 采一场 → 休息 10 → 20 分钟收尾：下次课 Unity（课前装好）+ 作业 = 玩情绪起伏大的游戏采数据、打标签（难度/BPM/分数/失误/漏拍/主观紧张）、让 AI 找相关性（experiment/analysis/prompts.md）。旧版的 T3 数据样例、结构图、烧录环节删除
-- experiment/ 目录（2026-09-10 建）：data_gathering / analysis / results 三分，命名规范在 experiment/README.md，学生课后按规范用 vibe coding 加分析脚本；L2 起课程主线转 Unity Demo A，SCHEDULE.md 需按 L1 定的时程改版
+- experiment/ 目录（2026-09-10 建）：data_gathering / analysis / results 三分，命名规范在 experiment/README.md，学生课后按规范用 vibe coding 加分析脚本；SCHEDULE.md 需按 L1 定的时程改版
+
+## 游戏项目实际进度已远超 L1 排期预期（2026-09-17 发现，写 L2 教案时确认）
+
+游戏不再走"L2 才开始搭 Demo A"的老路——用户（教师）已经在 Windows 上用 Unity 6000.3.24f1 单独开发出一个**完整的 4 轨节奏游戏**（独立仓库 `wearable_assisted_music_game`，GitHub `alexmansonlu/wearable_assisted_music_game`，`main` 分支，v0.1.0，2026-09-14 首个 Windows 可玩版），已实现内容远超 Demo A–D 阶梯：四种手势（tap/hold/flick/drag）、四档判定、连击特效与天空渐变、结算与曲目选择、**内建谱面编辑器**（不用写代码就能加新歌）。详见该仓库的 GAME_DESIGN.md / CHANGELOG.md / README.md（不在本仓库内，是同级目录的独立 git 仓库）。
+
+**关键缺口**：`GAME_DESIGN.md` §8 的 `IGestureInput` 接口只有 `MouseGestureInput`（Windows 开发用）和 `AutoPlayInput`（测试用），**触屏输入 `TouchGestureInput` 还没写**（标注"M4 later"）。这意味着不能不加说明地直接装 iPhone 版给她玩——装上去摸屏幕没反应。已把"接触屏输入"设计成 L2 vibe coding 的主线任务（写 [[L2-lecture-2026-09-17]] 教案时定的），而不是随便选一个视觉改动；iOS 构建的达标线降为"打通 Xcode 签名工具链、画面能跑起来"，触屏手感磨合可以留到作业/L3。
+
+**Why：** 用户没有主动提这个缺口，是备课读代码时发现的；如果不提前设计，当堂发现游戏摸不动会打乱整堂课节奏、也会让学生误以为是自己装错了。
+
+**How to apply：** 之后任何"该不该现在装 iOS 版给她玩"的判断，先确认 TouchGestureInput 是否已经写好且验证过手感，没有就按"能装上跑起来"而非"能摸着玩"设定目标；L2 之后如果她把触屏做完，更新本条并去掉这个警告。L2 完整教案见 lessons/L2_Unity课.md；课前发的 Mac 装机指南见该独立仓库的 STUDENT_SETUP_MAC.md。

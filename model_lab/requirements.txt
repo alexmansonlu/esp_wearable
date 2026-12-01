@@ -1,0 +1,6 @@
+# model_lab 的依赖（装进仓库根目录同一个 venv 即可，见 model_lab/README.md）
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+scipy>=1.11
+scikit-learn>=1.4

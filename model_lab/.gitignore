@@ -1,0 +1,4 @@
+# 假数据和输出都能一条命令重新生成，不入 git
+fake_data/
+outputs/
+__pycache__/
